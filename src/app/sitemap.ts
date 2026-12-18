@@ -20,15 +20,12 @@ const paths = [
   "news/byd-fronius",
   ...about.map((a) => a.path),
   "contact",
-  "search",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   return paths.flatMap((p) =>
     (["bg", "en"] as const).map((lang) => ({
       url: SITE + href(lang, p),
-      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: p === "" ? 1 : p.startsWith("solutions") || p.startsWith("products") ? 0.8 : 0.6,
       alternates: { languages: { bg: SITE + href("bg", p), en: SITE + href("en", p) } },

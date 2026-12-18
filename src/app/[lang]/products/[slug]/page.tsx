@@ -19,7 +19,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { lang, slug } = await params;
   const p = products.find((x) => x.slug === slug);
-  return p ? seo(lang as Lang, `products/${slug}`, p.title[lang as Lang], p.intro[lang as Lang]) : {};
+  if (!p) return {};
+  const language = lang as Lang;
+  const title =
+    slug === "storage"
+      ? language === "bg"
+        ? "Индустриални батерии за фотоволтаици (BESS)"
+        : "Industrial battery storage for solar PV (BESS)"
+      : p.title[language];
+  return seo(language, `products/${slug}`, title, p.intro[language]);
 }
 
 export default async function ProductPage({ params }: P) {
