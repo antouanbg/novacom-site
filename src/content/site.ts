@@ -389,7 +389,7 @@ export const products: Product[] = [
       { bg: "Динамично управление на товара: без надвишаване на партидата", en: "Dynamic load management: never exceeds your grid connection" },
       { bg: "Зареждане от ФЕЦ и батерия, приоритет на слънчевата енергия", en: "Charging from PV and battery, solar first" },
       { bg: "Хибридни батерийни системи към зарядните: бързо зареждане и при слаба партида", en: "Hybrid battery systems behind the chargers: fast charging even on a weak grid connection" },
-      { bg: "Двупосочно зареждане (V2G) по собствен полезен модел BG 5058 U1", en: "Bidirectional charging (V2G) under our own utility model BG 5058 U1" },
+      { bg: "Двупосочно зареждане (V2G): полезен модел BG 5058 U1, притежател Гридекс ЕООД", en: "Bidirectional charging (V2G): utility model BG 5058 U1, held by Gridex EOOD" },
       { bg: "Достъп с RFID/приложение и отчитане на консумацията по потребител", en: "RFID/app access and per-user consumption reporting" },
       { bg: "Включен безплатен мониторинг 24/365", en: "Free 24/365 monitoring included" },
     ],
