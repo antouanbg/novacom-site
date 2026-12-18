@@ -134,14 +134,14 @@ export default async function BydFroniusArticle({ params }: P) {
                 "2 MPP тракера",
                 "PV Point: основно резервно захранване до 3 kW при слънце",
                 "Full Backup за цялото домакинство с батерия (за моделите от 6 kW нагоре)",
-                "Работи с BYD Battery-Box HVS, HVM и HVB – до 3 батерии в паралел",
+                "Поддържа избрани конфигурации BYD Battery-Box HVS/HVM според модела на инвертора и таблицата на Fronius. За HVB проверете съвместимите конфигурации с Fronius Verto Plus.",
               ]
             : [
                 "3 to 10 kW, plus 12 kW in the new SC series",
                 "2 MPP trackers",
                 "PV Point: basic backup power of up to 3 kW in sunshine",
                 "Full Backup for the whole household with a battery (6 kW models and up)",
-                "Works with BYD Battery-Box HVS, HVM and HVB – up to 3 batteries in parallel",
+                "Supports selected BYD Battery-Box HVS/HVM configurations depending on the inverter model and Fronius compatibility table. For HVB, check the supported Fronius Verto Plus configurations.",
               ],
         },
       ],
