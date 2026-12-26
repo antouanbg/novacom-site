@@ -14,4 +14,4 @@ export const RECAPTCHA_SITE_KEY = "6Lf9QdMtAAAAAFb-Duc9iRmg0Sl6xnr6SpdmtoHO";
 // value is in the Apps Script properties (GOOGLE_CLIENT_ID), which reject sign-ins issued for anyone else.
 export const GOOGLE_CLIENT_ID = "";
 
-export const QUOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbx_lVXb4dtiIxZ6WHTq0s5lQElprCsq4IS8nF_AoJgvucRW18NUUOVsDicswBdsq4BU/exec";
+export const QUOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbw516obzB99u0jVMwyx9Cn1ZZ_FYjUMb1r39HASip2yKDwC1izQuTPn_ZpVukvz-VeE/exec";
