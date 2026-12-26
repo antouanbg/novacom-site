@@ -109,7 +109,7 @@ export function AmfisolSpecs({ lang }: { lang: Lang }) {
   const bg = lang === "bg";
   return (
     <div className="rounded-3xl bg-ink p-6 text-white sm:p-7">
-      <h3 className="text-2xl font-extrabold">{bg ? "Технически данни" : "Technical data"}</h3>
+      <h3 className="text-[clamp(1.05rem,6vw,1.5rem)] font-extrabold leading-tight">{bg ? "Технически данни" : "Technical data"}</h3>
       <dl className="mt-4 divide-y divide-white/10">
         {specs[lang].map(([k, v]) => (
           <div key={k} className="py-2.5 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-4">
@@ -138,7 +138,7 @@ export default function AmfisolDetails({ lang, intro }: { lang: Lang; intro?: { 
         {intro && <p className="mt-5 max-w-4xl text-lg text-muted">{intro.text}</p>}
       </Reveal>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         {intro ? <AmfisolSideView lang={lang} /> : <AmfisolFieldView lang={lang} />}
         <Drawing
           src="/images/mounting/amfisol-section.svg"
@@ -148,27 +148,27 @@ export default function AmfisolDetails({ lang, intro }: { lang: Lang; intro?: { 
         </Drawing>
       </div>
 
-      <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-        <div className="grid gap-6">
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6">
           {intro && (
-            <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
-              <h3 className="text-2xl font-extrabold">{bg ? "Защо Amfisol" : "Why Amfisol"}</h3>
+            <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
+              <h3 className="text-[clamp(1.05rem,6vw,1.5rem)] font-extrabold leading-tight">{bg ? "Защо Amfisol" : "Why Amfisol"}</h3>
               <ul className="mt-4 list-disc space-y-2.5 pl-5 text-lg marker:text-leaf">
                 {intro.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
             </div>
           )}
           {intro && <AmfisolSpecs lang={lang} />}
-          <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
-            <h3 className="text-2xl font-extrabold">{bg ? "Как се сглобява" : "How it goes together"}</h3>
+          <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
+            <h3 className="text-[clamp(1.05rem,6vw,1.5rem)] font-extrabold leading-tight">{bg ? "Как се сглобява" : "How it goes together"}</h3>
             <ol className="mt-4 list-decimal space-y-3 pl-6 text-lg marker:font-bold marker:text-brand">
               {steps[lang].map((s) => <li key={s}>{s}</li>)}
             </ol>
           </div>
         </div>
-        <div className="grid gap-6">
-          <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
-            <h3 className="text-2xl font-extrabold">{bg ? "Части" : "Parts"}</h3>
+        <div className="grid grid-cols-1 gap-6">
+          <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
+            <h3 className="text-[clamp(1.05rem,6vw,1.5rem)] font-extrabold leading-tight">{bg ? "Части" : "Parts"}</h3>
             <ul className="mt-4 divide-y divide-line">
               {parts.map((p) => (
                 <li key={p.art} className="py-3">
@@ -183,8 +183,8 @@ export default function AmfisolDetails({ lang, intro }: { lang: Lang; intro?: { 
             </ul>
             <p className="mt-3 text-muted">{bg ? "Една секция тежи около 13,7 kg, без носачите, скобите и плочите." : "One section weighs about 13.7 kg, without carriers, clamps and tiles."}</p>
           </div>
-          <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">
-            <h3 className="text-2xl font-extrabold">{bg ? "Документи от производителя" : "Manufacturer's documents"}</h3>
+          <div className="rounded-3xl border border-line bg-white p-5 sm:p-7">
+            <h3 className="text-[clamp(1.05rem,6vw,1.5rem)] font-extrabold leading-tight">{bg ? "Документи от производителя" : "Manufacturer's documents"}</h3>
             <ul className="mt-4 space-y-2.5">
               {docs.map((d) => (
                 <li key={d.url}>

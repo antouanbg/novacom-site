@@ -336,8 +336,8 @@ export const products: Product[] = [
     slug: "mounting",
     title: { bg: "Монтажни конструкции", en: "Mounting systems" },
     short: {
-      bg: "Алуминиеви и метални конструкции за покриви и терени.",
-      en: "Aluminium and steel structures for roofs and ground.",
+      bg: "Алуминиеви и метални конструкции за покриви и терени и полимерна конструкция Amfisol за терен.",
+      en: "Aluminium and steel structures for roofs and ground, plus the Amfisol polymer structure for ground.",
     },
     intro: {
       bg: "Използваме нискокорозионни материали и крепежи, които не ускоряват корозията на основната конструкция.",
