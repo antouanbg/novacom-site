@@ -174,6 +174,7 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
         onSession={(s) => {
           setSession(s);
           setCaptcha("");
+          if (s) setStatus({ kind: "idle" }); // a new request: drop the message about the previous one
           if (s?.name && nameInput.current && !nameInput.current.value) nameInput.current.value = s.name;
         }}
       />
