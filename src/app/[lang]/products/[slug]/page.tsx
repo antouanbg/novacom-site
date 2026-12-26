@@ -7,6 +7,7 @@ import { Photo } from "@/components/ui";
 import { href, locales, type Lang } from "@/lib/i18n";
 import { Check, CTA, Eyebrow, H2, MonitoringPromo, PageHero, Reveal, Section } from "@/components/ui";
 import ResearchResults from "@/components/ResearchResults";
+import AmfisolDetails, { AmfisolFieldView, AmfisolSideView, AmfisolSpecs } from "@/components/AmfisolDetails";
 import MediaSlider from "@/components/MediaSlider";
 
 type P = { params: Promise<{ lang: string; slug: string }> };
@@ -36,6 +37,7 @@ export default async function ProductPage({ params }: P) {
   const p = products.find((x) => x.slug === slug);
   if (!p) notFound();
   const bg = lang === "bg";
+  const amfisol = products.find((x) => x.slug === "amfisol");
 
   return (
     <>
@@ -122,46 +124,15 @@ export default async function ProductPage({ params }: P) {
               </div>
             ) : p.slug === "amfisol" ? (
               <div className="grid gap-4">
-                <figure className="overflow-hidden rounded-3xl border border-line bg-white">
-                  <div className="aspect-[16/10]"><Photo id={p.img} alt={bg ? "Схема на секция Amfisol отстрани: ширина 2430 mm, височина 665 mm, наклон 13°" : "Side-view diagram of an Amfisol section: 2430 mm wide, 665 mm high, 13° tilt"} /></div>
-                  <figcaption className="px-4 py-3 text-sm text-muted">{bg ? "Схема на една секция, поглед отстрани. В основите се поставят бетонните плочи." : "Diagram of one section, side view. The concrete tiles sit in the feet."}</figcaption>
-                </figure>
-                <div className="rounded-3xl bg-ink p-6 text-white sm:p-7">
-                  <h3 className="text-2xl font-extrabold">{bg ? "Технически данни" : "Technical data"}</h3>
-                  <dl className="mt-4 divide-y divide-white/10">
-                    {(bg
-                      ? [
-                          ["Материал", "Полипропилен със стъклени влакна, черен"],
-                          ["Панели", "С рамка, 1134 mm × 2000–2382 mm, дебелина 25, 30 или 35 mm"],
-                          ["Баласт", "Бетонни плочи 300 × 300 × 45 mm"],
-                          ["Свързване", "От 3 до 30 секции в редица; успоредно от 3 нагоре, без ограничение"],
-                          ["Кабели", "5 щипки, за кабели до 10 mm²"],
-                          ["Сняг", "До 1669 Pa"],
-                          ["Вятър", "Изпитана в аеродинамичен тунел, сертификат от PEUTZ"],
-                          ["Якост", "Сертификат от INDURIUM Engineering"],
-                        ]
-                      : [
-                          ["Material", "Glass-fibre-reinforced polypropylene, black"],
-                          ["Panels", "Framed, 1134 mm × 2000–2382 mm, 25, 30 or 35 mm thick"],
-                          ["Ballast", "Concrete tiles 300 × 300 × 45 mm"],
-                          ["Layout", "3 to 30 sections in series; 3 or more in parallel, no maximum"],
-                          ["Cables", "5 clips, for cables up to 10 mm²"],
-                          ["Snow", "Up to 1669 Pa"],
-                          ["Wind", "Wind-tunnel tested, certified by PEUTZ"],
-                          ["Strength", "Certified by INDURIUM Engineering"],
-                        ]
-                    ).map(([k, v]) => (
-                      <div key={k} className="py-2.5 sm:grid sm:grid-cols-[7rem_1fr] sm:gap-4">
-                        <dt className="font-bold text-[#b5d86a]">{k}</dt>
-                        <dd className="text-white/85">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="mt-4 text-sm text-white/60">{bg ? "По техническия лист на производителя от 17.12.2026 г." : "From the manufacturer's data sheet of 17 December 2026."}</p>
-                  <a href="https://www.amfisol.eu/" target="_blank" rel="noopener" className="mt-5 inline-flex rounded-xl bg-white px-5 py-3 font-bold text-ink hover:bg-sky">
-                    amfisol.eu ↗
-                  </a>
-                </div>
+                <AmfisolSideView lang={lang} />
+                <AmfisolSpecs lang={lang} />
+              </div>
+            ) : p.slug === "mounting" ? (
+              <div className="grid gap-4">
+                <AmfisolFieldView lang={lang} />
+                <a href="#amfisol" className="justify-self-start rounded-xl bg-brand px-5 py-3 font-bold text-white hover:bg-ink">
+                  {bg ? "Amfisol: чертежи и данни ↓" : "Amfisol: drawings and data ↓"}
+                </a>
               </div>
             ) : p.slug === "carports" ? (
               <div className="grid gap-3">
@@ -281,6 +252,10 @@ export default async function ProductPage({ params }: P) {
           </Reveal>
           <div className="mt-8"><ResearchResults lang={lang} /></div>
         </Section>
+      )}
+      {p.slug === "amfisol" && <AmfisolDetails lang={lang} />}
+      {p.slug === "mounting" && amfisol && (
+        <AmfisolDetails lang={lang} intro={{ text: amfisol.intro[lang], features: amfisol.features.map((f) => f[lang]) }} />
       )}
       {p.slug === "monitoring" && <MonitoringPromo lang={lang} />}
       <CTA lang={lang} />
