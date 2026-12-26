@@ -75,6 +75,30 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
     return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   };
   const [lastValues, setLastValues] = useState<Values | null>(null);
+  // Once sent, the confirmation replaces the form; the page gets shorter, so bring it into view.
+  const sentBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status.kind === "ok") sentBox.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [status.kind]);
+
+  if (status.kind === "ok") {
+    return (
+      <div ref={sentBox} id="quote" className="scroll-mt-28 rounded-3xl bg-leaf-light p-6 text-ink sm:p-8" role="status">
+        <h2 className="text-2xl font-extrabold">
+          <span aria-hidden>✅ </span>
+          {bg ? "Запитването е изпратено" : "Your request has been sent"}
+        </h2>
+        <p className="mt-4 text-lg">
+          {status.emailedClient
+            ? bg ? "Изпратихме ви потвърждение по имейл с копие на данните. Ще се свържем с вас до един работен ден." : "We emailed you a confirmation with a copy of your details. We will get back to you within one business day."
+            : bg ? "Имейл адресът изглежда невалиден, затова потвърждение не е изпратено, но запитването е при нас. Ще се свържем по телефона." : "The email address looks invalid, so no confirmation was sent, but we have your request and will call you."}
+        </p>
+        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="mt-6 text-sm font-bold text-brand underline underline-offset-4">
+          {bg ? "Ново запитване" : "New request"}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -110,7 +134,6 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
           }
           if (r.ok) {
             setStatus({ kind: "ok", emailedClient: r.emailedClient !== false });
-            form.reset();
             setSession(null); // one session, one request
           } else {
             setStatus({ kind: "error", detail: r.error });
@@ -123,19 +146,6 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
         setCaptchaKey((k) => k + 1);
       }}
     >
-      {status.kind === "ok" && (
-        <div className="rounded-2xl bg-leaf-light p-5 font-semibold text-ink sm:col-span-2" role="status" aria-live="polite">
-          <p className="flex items-start gap-2">
-            <span aria-hidden>✅</span>
-            <span>
-              {bg ? "Запитването е изпратено успешно." : "Your request was sent successfully."}{" "}
-              {status.emailedClient
-                ? bg ? "Изпратихме ви потвърждение по имейл с копие на данните. Ще се свържем с вас до един работен ден." : "We emailed you a confirmation with a copy of your details. We will get back to you within one business day."
-                : bg ? "Имейл адресът изглежда невалиден, затова потвърждение не е изпратено, но запитването е при нас. Ще се свържем по телефона." : "The email address looks invalid, so no confirmation was sent, but we have your request and will call you."}
-            </span>
-          </p>
-        </div>
-      )}
       {status.kind === "error" && (
         <div className="rounded-2xl bg-[#fde2e2] p-5 font-semibold text-ink sm:col-span-2" role="alert" aria-live="assertive">
           <p>
@@ -174,7 +184,7 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
         onSession={(s) => {
           setSession(s);
           setCaptcha("");
-          if (s) setStatus({ kind: "idle" }); // a new request: drop the message about the previous one
+          if (s) setStatus({ kind: "idle" }); // signed in again: drop the message about the expired sign-in
           if (s?.name && nameInput.current && !nameInput.current.value) nameInput.current.value = s.name;
         }}
       />
