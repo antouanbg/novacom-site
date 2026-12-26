@@ -366,7 +366,7 @@ export const products: Product[] = [
       en: "Amfisol is a modular structure made of glass-fibre-reinforced polypropylene. It stands on the ground and is weighed down with concrete tiles, so it suits places where you cannot dig or drive piles: landfills, rock, asphalt and concrete, sites with underground utilities or archaeology. Modules are laid east–west at 13°, and the joints between sections absorb uneven ground.",
     },
     img: "/images/mounting/amfisol-scheme.svg",
-    hero: PH.panelsClose,
+    hero: PH.windHills, // panels only: our other ground photos show steel structures
     features: [
       { bg: "Без анкери: държи се с баласт от бетонни плочи, изчислен за конкретния терен", en: "No anchors: held by concrete-tile ballast calculated for the specific site" },
       { bg: "За неравен терен: до 10° наклон между съседните секции", en: "For uneven ground: up to 10° between neighbouring sections" },

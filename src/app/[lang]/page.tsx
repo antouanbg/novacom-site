@@ -184,7 +184,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <Photo id={s.img} alt={s.title[lang]} className="transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 via-ink/60 to-ink/10" />
-                <h3 className="text-2xl font-extrabold">{s.title[lang]}</h3>
+                <h3 className="text-[clamp(1.1rem,6vw,1.5rem)] font-extrabold leading-tight">{s.title[lang]}</h3>
                 <p className="mt-2 text-white/80">{s.short[lang]}</p>
                 <span className="mt-4 inline-block font-bold underline-offset-4 group-hover:underline">{ui.learnMore[lang]} →</span>
               </Link>
@@ -268,7 +268,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       {/* EV charging */}
       <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-10 xl:grid-cols-2 xl:gap-16">
           <Reveal className="order-2 lg:order-1">
             <div className="aspect-[4/3] overflow-hidden rounded-3xl">
               <Photo id={REAL.evOpen} alt={bg ? "Монтаж на DC и AC зарядни станции, обект на Novacom" : "DC and AC charger installation, a Novacom site"} />
