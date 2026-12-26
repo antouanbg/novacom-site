@@ -3,16 +3,29 @@ import { about, contact, services, solutions, ui } from "@/content/site";
 import { href, type Lang } from "@/lib/i18n";
 import Logo from "./Logo";
 
+// Main product pages (client's request 2026-12-26), with short labels that fit the narrow column.
+const productLinks = [
+  { path: "products/storage", label: { bg: "Батерии (BESS)", en: "Batteries (BESS)" } },
+  { path: "products/suntech/ste-261l-125p", label: { bg: "Suntech 261 kWh", en: "Suntech 261 kWh" } },
+  { path: "products/pv-modules", label: { bg: "Фотоволтаични панели", en: "PV modules" } },
+  { path: "products/inverters", label: { bg: "Инвертори", en: "Inverters" } },
+  { path: "products/ev-charging", label: { bg: "Зарядни станции", en: "EV charging" } },
+  { path: "products/carports", label: { bg: "Соларни навеси", en: "Solar carports" } },
+  { path: "products/monitoring", label: { bg: "EMS GrideX", en: "GrideX EMS" } },
+  { path: "https://gridex.tech/", label: { bg: "gridex.tech ↗", en: "gridex.tech ↗" } },
+];
+
 export default function Footer({ lang }: { lang: Lang }) {
   const cols = [
     { title: { bg: "Решения", en: "Solutions" }, links: solutions.map((s) => ({ label: s.title, path: `solutions/${s.slug}` })) },
+    { title: { bg: "Продукти", en: "Products" }, links: productLinks },
     { title: { bg: "Услуги", en: "Services" }, links: services.map((s) => ({ label: s.title, path: `services/${s.slug}` })) },
     { title: { bg: "За нас", en: "About" }, links: [...about, { path: "know-how", label: { bg: "Ноу-хау", en: "Know-how" } }, { path: "news", label: { bg: "Новини", en: "News" } }, { path: "projects", label: { bg: "Проекти", en: "Projects" } }] },
   ];
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-6">
+        <div className="md:col-span-2">
           <Logo light />
           <p className="mt-5 max-w-sm text-white/70">
             {lang === "bg"
@@ -36,7 +49,11 @@ export default function Footer({ lang }: { lang: Lang }) {
             <ul className="space-y-2.5">
               {c.links.map((l) => (
                 <li key={l.path}>
-                  <Link href={href(lang, l.path)} className="text-white/80 hover:text-white">{l.label[lang]}</Link>
+                  {l.path.startsWith("https:") ? (
+                    <a href={l.path} target="_blank" rel="noopener" className="text-white/80 hover:text-white">{l.label[lang]}</a>
+                  ) : (
+                    <Link href={href(lang, l.path)} className="text-white/80 hover:text-white">{l.label[lang]}</Link>
+                  )}
                 </li>
               ))}
             </ul>
