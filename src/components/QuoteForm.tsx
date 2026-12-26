@@ -1,15 +1,16 @@
 "use client";
 
 import { contact } from "@/content/site";
-import { GOOGLE_FORM, QUOTE_ENDPOINT, RECAPTCHA_SITE_KEY } from "@/content/forms";
+import { QUOTE_ENDPOINT, RECAPTCHA_SITE_KEY } from "@/content/forms";
 import { useEffect, useRef, useState } from "react";
 import type { Lang } from "@/lib/i18n";
+import Captcha from "./Captcha";
+import QuoteLogin, { type Session } from "./QuoteLogin";
 
 type Status =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "ok"; emailedClient: boolean }
-  | { kind: "fallback" } // stored via Google Form only; no confirmation email could be verified
   | { kind: "error"; detail?: string };
 
 type Values = { name: string; company: string; phone: string; email: string; siteType: string; battery: string; kwp: string; location: string; message: string };
@@ -23,19 +24,12 @@ async function fetchToken(): Promise<string> {
   return data.token ?? "";
 }
 
-declare global {
-  interface Window {
-    grecaptcha?: { render: (el: HTMLElement, opts: Record<string, unknown>) => number; getResponse: (id?: number) => string; reset: (id?: number) => void };
-    __onRecaptchaLoad?: () => void;
-  }
-}
-
-async function sendToEndpoint(values: Values, lang: Lang, token: string, website: string, recaptcha: string): Promise<{ ok: boolean; emailedClient?: boolean; error?: string }> {
+async function sendToEndpoint(values: Values, lang: Lang, token: string, website: string, recaptcha: string, session: string): Promise<{ ok: boolean; emailedClient?: boolean; error?: string }> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 20000);
   try {
     // text/plain keeps the request "simple" (no CORS preflight); Apps Script answers with Access-Control-Allow-Origin: *.
-    const res = await fetch(QUOTE_ENDPOINT, { method: "POST", body: JSON.stringify({ ...values, lang, token, website, recaptcha }), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", signal: ctrl.signal });
+    const res = await fetch(QUOTE_ENDPOINT, { method: "POST", body: JSON.stringify({ ...values, lang, token, website, recaptcha, session }), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", signal: ctrl.signal });
     const data = (await res.json()) as { ok: boolean; emailedClient?: boolean; error?: string };
     return data;
   } finally {
@@ -47,29 +41,15 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
   const bg = lang === "bg";
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const tokenRef = useRef<string>("");
-  // reCAPTCHA v2 checkbox: loaded on demand only where the form is rendered.
+  // The endpoint accepts a request only with a session from QuoteLogin. With an email code the reCAPTCHA
+  // was already ticked before the code was sent, so it is shown here only for Google sign-in.
+  const [session, setSession] = useState<Session | null>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const needsCaptcha = !!RECAPTCHA_SITE_KEY && session?.via === "google";
+  const [captcha, setCaptcha] = useState("");
+  const [captchaKey, setCaptchaKey] = useState(0);
   const captchaBox = useRef<HTMLDivElement>(null);
-  const captchaId = useRef<number | null>(null);
   const [captchaMissing, setCaptchaMissing] = useState(false);
-  useEffect(() => {
-    if (!RECAPTCHA_SITE_KEY || !captchaBox.current) return;
-    const render = () => {
-      if (captchaId.current !== null || !window.grecaptcha || !captchaBox.current) return;
-      captchaId.current = window.grecaptcha.render(captchaBox.current, { sitekey: RECAPTCHA_SITE_KEY, hl: lang, callback: () => setCaptchaMissing(false) });
-    };
-    if (window.grecaptcha) {
-      render();
-      return;
-    }
-    window.__onRecaptchaLoad = render;
-    if (!document.querySelector('script[src*="recaptcha/api.js"]')) {
-      const sc = document.createElement("script");
-      sc.src = `https://www.google.com/recaptcha/api.js?onload=__onRecaptchaLoad&render=explicit&hl=${lang}`;
-      sc.async = true;
-      sc.defer = true;
-      document.head.appendChild(sc);
-    }
-  }, [lang]);
   useEffect(() => {
     let alive = true;
     fetchToken().then((tk) => { if (alive) tokenRef.current = tk; }).catch(() => {});
@@ -102,60 +82,45 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
       className="relative grid scroll-mt-28 gap-5 rounded-3xl bg-mist p-6 sm:grid-cols-2 sm:p-8"
       onSubmit={async (e) => {
         e.preventDefault();
-        if (sending) return;
+        if (sending || !session) return;
         const form = e.currentTarget;
         const fd = new FormData(form);
         const get = (n: string) => String(fd.get(n) ?? "").trim();
         const values: Values = {
-          name: get("name"), company: get("company"), phone: get("phone"), email: get("email"),
+          name: get("name"), company: get("company"), phone: get("phone"), email: session.email,
           siteType: get("siteType"), battery: get("battery"), kwp: get("kwp"), location: get("location"), message: get("message"),
         };
         setLastValues(values);
-        const recaptcha = RECAPTCHA_SITE_KEY && window.grecaptcha && captchaId.current !== null ? window.grecaptcha.getResponse(captchaId.current) : "";
-        if (RECAPTCHA_SITE_KEY && !recaptcha) {
+        if (needsCaptcha && !captcha) {
           setCaptchaMissing(true);
           captchaBox.current?.scrollIntoView({ behavior: "smooth", block: "center" });
           return;
         }
         setStatus({ kind: "sending" });
 
-        // 1) Endpoint: the only path that can confirm the email really went out.
         try {
           if (!tokenRef.current) {
             try { tokenRef.current = await fetchToken(); } catch { /* handled below */ }
           }
-          const r = await sendToEndpoint(values, lang, tokenRef.current, get("website"), recaptcha);
+          let r = await sendToEndpoint(values, lang, tokenRef.current, get("website"), captcha, session.session);
           if (!r.ok && r.error === "bot_too_fast") {
             // A real person who was very quick: wait a moment and retry once.
             await new Promise((res) => setTimeout(res, 4500));
-            const r2 = await sendToEndpoint(values, lang, tokenRef.current, get("website"), recaptcha);
-            if (r2.ok) { setStatus({ kind: "ok", emailedClient: r2.emailedClient !== false }); form.reset(); if (window.grecaptcha && captchaId.current !== null) window.grecaptcha.reset(captchaId.current); return; }
-            setStatus({ kind: "error", detail: r2.error }); return;
+            r = await sendToEndpoint(values, lang, tokenRef.current, get("website"), captcha, session.session);
           }
           if (r.ok) {
             setStatus({ kind: "ok", emailedClient: r.emailedClient !== false });
-            form.reset(); if (window.grecaptcha && captchaId.current !== null) window.grecaptcha.reset(captchaId.current);
-            return;
+            form.reset();
+            setSession(null); // one session, one request
+          } else {
+            setStatus({ kind: "error", detail: r.error });
+            if (r.error?.startsWith("login_")) setSession(null);
           }
-          setStatus({ kind: "error", detail: r.error });
-          return;
         } catch {
-          /* endpoint unreachable: try the archive form so the request is not lost */
+          setStatus({ kind: "error" });
         }
-
-        // 2) Fallback: post into the Google Form (opaque response, so we cannot promise an email).
-        if (GOOGLE_FORM.action) {
-          try {
-            const body = new URLSearchParams();
-            (Object.keys(values) as (keyof Values)[]).forEach((k) => body.append(GOOGLE_FORM.fields[k], values[k]));
-            await fetch(GOOGLE_FORM.action, { method: "POST", mode: "no-cors", body });
-            setStatus({ kind: "fallback" });
-            return;
-          } catch {
-            /* fall through */
-          }
-        }
-        setStatus({ kind: "error" });
+        setCaptcha("");
+        setCaptchaKey((k) => k + 1);
       }}
     >
       {status.kind === "ok" && (
@@ -171,15 +136,6 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
           </p>
         </div>
       )}
-      {status.kind === "fallback" && (
-        <div className="rounded-2xl bg-[#fff4d6] p-5 font-semibold text-ink sm:col-span-2" role="status" aria-live="polite">
-          <span aria-hidden>⚠️ </span>
-          {bg
-            ? "Запитването е записано, но не успяхме да потвърдим изпращането на имейл. Ако не получите отговор до един работен ден, обадете се на "
-            : "Your request was recorded, but we could not confirm the email was sent. If you do not hear from us within one business day, please call "}
-          <a href={contact.phoneHref} className="underline">{contact.phone}</a>.
-        </div>
-      )}
       {status.kind === "error" && (
         <div className="rounded-2xl bg-[#fde2e2] p-5 font-semibold text-ink sm:col-span-2" role="alert" aria-live="assertive">
           <p>
@@ -189,6 +145,10 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
               ? (bg ? ": липсват задължителни полета (име, телефон, имейл)." : ": required fields are missing (name, phone, email).")
               : status.detail === "bot_recaptcha"
                 ? (bg ? ": проверката „Не съм робот“ не мина. Отметнете квадратчето отново и опитайте пак." : ": the “I'm not a robot” check failed. Tick the box again and retry.")
+                : status.detail === "login_used"
+                ? (bg ? ": това запитване вече е изпратено. За ново влезте отново." : ": this request has already been sent. Sign in again to send a new one.")
+                : status.detail?.startsWith("login_")
+                ? (bg ? ": входът е изтекъл. Влезте отново; попълненото е запазено." : ": your sign-in has expired. Sign in again; what you filled in is kept.")
                 : status.detail?.startsWith("bot_")
                 ? (bg ? ": заявката не мина проверката за автоматично изпращане. Презаредете страницата и опитайте отново." : ": the request failed the automated-submission check. Reload the page and try again.")
                 : "."}{" "}
@@ -208,9 +168,18 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
           <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
+      <QuoteLogin
+        lang={lang}
+        session={session}
+        onSession={(s) => {
+          setSession(s);
+          setCaptcha("");
+          if (s?.name && nameInput.current && !nameInput.current.value) nameInput.current.value = s.name;
+        }}
+      />
       <label className={label}>
         {bg ? "Име и фамилия" : "Full name"} *
-        <input name="name" required className={field} autoComplete="name" />
+        <input ref={nameInput} name="name" required className={field} autoComplete="name" />
       </label>
       <label className={label}>
         {bg ? "Фирма" : "Company"}
@@ -222,7 +191,7 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
       </label>
       <label className={label}>
         {bg ? "Имейл" : "Email"} *
-        <input name="email" type="email" required className={field} autoComplete="email" />
+        <input type="email" readOnly value={session?.email ?? ""} placeholder={bg ? "Попълва се след входа" : "Filled in after you sign in"} className={`${field} bg-mist`} />
       </label>
       <label className={label}>
         {bg ? "Тип обект" : "Site type"}
@@ -257,9 +226,9 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
           className={field}
         />
       </label>
-      {RECAPTCHA_SITE_KEY && (
-        <div className="sm:col-span-2">
-          <div ref={captchaBox} className="min-h-[78px]" />
+      {needsCaptcha && (
+        <div ref={captchaBox} className="sm:col-span-2">
+          <Captcha key={captchaKey} lang={lang} onToken={(t) => { setCaptcha(t); setCaptchaMissing(false); }} />
           {captchaMissing && (
             <p className="mt-2 text-sm font-semibold text-[#b42318]" role="alert">{bg ? "Моля, потвърдете, че не сте робот." : "Please confirm you are not a robot."}</p>
           )}
@@ -267,13 +236,15 @@ export default function QuoteForm({ lang }: { lang: Lang }) {
       )}
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted">
-          {bg ? "Запитването отива директно при нашия екип; ще получите потвърждение по имейл." : "Your request goes straight to our team; you will receive an email confirmation."}
+          {!session
+            ? bg ? "Влезте с Google или с код по имейл, за да изпратите запитването." : "Sign in with Google or an email code to send your request."
+            : bg ? "Запитването отива директно при нашия екип; ще получите потвърждение по имейл." : "Your request goes straight to our team; you will receive an email confirmation."}
         </p>
         <button
           type="submit"
-          disabled={sending}
+          disabled={sending || !session}
           aria-busy={sending}
-          className="rounded-xl bg-ink px-7 py-3.5 font-bold text-white transition hover:bg-ink-2 disabled:cursor-wait disabled:opacity-70"
+          className="rounded-xl bg-ink px-7 py-3.5 font-bold text-white transition hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {sending ? (bg ? "Изпращане…" : "Sending…") : <>{bg ? "Изпрати запитване" : "Send request"} →</>}
         </button>

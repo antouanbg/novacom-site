@@ -52,6 +52,7 @@
 
 ## Форма за оферта / анти-бот
 - Крайна точка: Apps Script уеб приложение (акаунт antouan@novacom.bg). Защита: подписан токен + капан-поле + Google reCAPTCHA v2 (site key в `src/content/forms.ts`, secret **само** в Script Properties). Секрети никога не се записват в репото или в чата.
+- **Вход преди изпращане (решение 2026-12-26):** Google или 6-цифрен код по имейл; без вход скриптът отказва запитването. Не се връща резервен път, който заобикаля входа. Източникът на скрипта е `apps-script/quote-form.gs`; промените се поставят ръчно в script.google.com.
 
 ## Контакти за сайта
 - LinkedIn: https://www.linkedin.com/company/novacomgroup/

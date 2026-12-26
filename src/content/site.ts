@@ -123,6 +123,7 @@ export const ui = {
   allProducts: { bg: "Всички продукти", en: "All products" },
   menu: { bg: "Меню", en: "Menu" },
   search: { bg: "Търсене", en: "Search" },
+  privacy: { bg: "Поверителност", en: "Privacy" },
   close: { bg: "Затвори", en: "Close" },
   rights: { bg: "Всички права запазени.", en: "All rights reserved." },
   ctaTitle: { bg: "Готови ли сте за собствена енергия?", en: "Ready to generate your own energy?" },

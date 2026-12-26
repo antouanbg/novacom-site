@@ -20,6 +20,7 @@ const paths = [
   "news/byd-fronius",
   ...about.map((a) => a.path),
   "contact",
+  "privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
