@@ -46,7 +46,10 @@ export default function Footer({ lang }: { lang: Lang }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-3 px-4 py-6 text-sm text-white/50 sm:px-6">
           <span>© {new Date().getFullYear()} Novacom Corp. {ui.rights[lang]}</span>
-          <Link href={href(lang, "search")} className="hover:text-white">{ui.search[lang]}</Link>
+          <span className="flex gap-5">
+            <Link href={href(lang, "privacy")} className="hover:text-white">{ui.privacy[lang]}</Link>
+            <Link href={href(lang, "search")} className="hover:text-white">{ui.search[lang]}</Link>
+          </span>
         </div>
       </div>
     </footer>

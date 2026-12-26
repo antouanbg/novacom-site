@@ -12,6 +12,6 @@ export const RECAPTCHA_SITE_KEY = "6Lf9QdMtAAAAAFb-Duc9iRmg0Sl6xnr6SpdmtoHO";
 
 // OAuth client ID (type "Web application") from the company Google Cloud project. Public by design; the same
 // value is in the Apps Script properties (GOOGLE_CLIENT_ID), which reject sign-ins issued for anyone else.
-export const GOOGLE_CLIENT_ID = "";
+export const GOOGLE_CLIENT_ID = "920863698197-m0tmd5drku0t6r8d36vbu277lj00ltko.apps.googleusercontent.com";
 
 export const QUOTE_ENDPOINT = "https://script.google.com/macros/s/AKfycbw516obzB99u0jVMwyx9Cn1ZZ_FYjUMb1r39HASip2yKDwC1izQuTPn_ZpVukvz-VeE/exec";

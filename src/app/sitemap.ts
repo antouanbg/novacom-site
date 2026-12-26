@@ -21,6 +21,7 @@ const paths = [
   ...about.map((a) => a.path),
   "contact",
   "search",
+  "privacy",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

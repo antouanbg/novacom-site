@@ -1,8 +1,10 @@
 "use client";
 
 import { GOOGLE_CLIENT_ID, QUOTE_ENDPOINT, RECAPTCHA_SITE_KEY } from "@/content/forms";
+import { ui } from "@/content/site";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Lang } from "@/lib/i18n";
+import { href, type Lang } from "@/lib/i18n";
 import Captcha from "./Captcha";
 
 export type Session = { session: string; email: string; name: string; via: "google" | "code" };
@@ -156,7 +158,8 @@ export default function QuoteLogin({ lang, session, onSession }: { lang: Lang; s
       <p className="mt-1 text-sm text-muted">
         {bg
           ? "От Google получаваме само името и имейла ви. Използваме ги, за да отговорим на запитването."
-          : "From Google we receive only your name and email. We use them to answer your request."}
+          : "From Google we receive only your name and email. We use them to answer your request."}{" "}
+        <Link href={href(lang, "privacy")} className="underline">{ui.privacy[lang]}</Link>
       </p>
       <div ref={googleBox} className="mt-4 min-h-[44px]" />
       {step === "choose" && (
