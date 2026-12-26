@@ -10,6 +10,7 @@ const productLinks = [
   { path: "products/pv-modules", label: { bg: "Фотоволтаични панели", en: "PV modules" } },
   { path: "products/inverters", label: { bg: "Инвертори", en: "Inverters" } },
   { path: "products/ev-charging", label: { bg: "Зарядни станции", en: "EV charging" } },
+  { path: "products/amfisol", label: { bg: "Конструкция Amfisol", en: "Amfisol structure" } },
   { path: "products/carports", label: { bg: "Соларни навеси", en: "Solar carports" } },
   { path: "products/monitoring", label: { bg: "EMS GrideX", en: "GrideX EMS" } },
   { path: "https://gridex.tech/", label: { bg: "gridex.tech ↗", en: "gridex.tech ↗" } },
@@ -24,8 +25,8 @@ export default function Footer({ lang }: { lang: Lang }) {
   ];
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-6">
-        <div className="md:col-span-2">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="md:col-span-2 lg:col-span-4 xl:col-span-2">
           <Logo light />
           <p className="mt-5 max-w-sm text-white/70">
             {lang === "bg"

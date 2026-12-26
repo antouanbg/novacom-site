@@ -247,6 +247,7 @@ export type Product = {
   short: L;
   intro: L;
   img: string;
+  hero?: string; // wide banner photo when `img` is a diagram
   features: L[];
   items: ProductItem[];
 };
@@ -347,6 +348,32 @@ export const products: Product[] = [
       { bg: "Скатни и плоски покриви", en: "Pitched and flat roofs" },
       { bg: "Наземни конструкции, навеси и мобилни тракери", en: "Ground mounts, canopies and mobile trackers" },
       { bg: "Продуктова гаранция 10 години", en: "10-year product warranty" },
+    ],
+    items: [
+      { brand: "Amfisol", model: { bg: "Полимерна конструкция за терен", en: "Polymer ground-mount structure" }, specs: { bg: "Изток–запад, 13°, с баласт, без анкери и без пробиване; за неравен терен", en: "East–west, 13°, ballasted, no anchors and no drilling; for uneven ground" }, href: "products/amfisol" },
+    ],
+  },
+  {
+    // Facts from the manufacturer's technical data sheet, version 17 December 2026.
+    slug: "amfisol",
+    title: { bg: "Конструкция Amfisol за терен", en: "Amfisol ground-mount structure" },
+    short: {
+      bg: "Лека полимерна конструкция за соларни панели на терен: без анкери, без пробиване и без изкопи.",
+      en: "A light polymer structure for ground-mounted solar panels: no anchors, no drilling, no excavation.",
+    },
+    intro: {
+      bg: "Amfisol е модулна конструкция от полипропилен, подсилен със стъклени влакна. Стои върху терена и се затежава с бетонни плочи, затова е подходяща там, където не може да се копае или да се забиват колове: сметища, скала, асфалт и бетон, терени с подземни комуникации или археология. Модулите се редят изток–запад под 13°, а връзките между секциите поемат неравностите.",
+      en: "Amfisol is a modular structure made of glass-fibre-reinforced polypropylene. It stands on the ground and is weighed down with concrete tiles, so it suits places where you cannot dig or drive piles: landfills, rock, asphalt and concrete, sites with underground utilities or archaeology. Modules are laid east–west at 13°, and the joints between sections absorb uneven ground.",
+    },
+    img: "/images/mounting/amfisol-scheme.svg",
+    hero: PH.panelsClose,
+    features: [
+      { bg: "Без анкери: държи се с баласт от бетонни плочи, изчислен за конкретния терен", en: "No anchors: held by concrete-tile ballast calculated for the specific site" },
+      { bg: "За неравен терен: до 10° наклон между съседните секции", en: "For uneven ground: up to 10° between neighbouring sections" },
+      { bg: "Не ръждясва и не провежда ток; с добавка срещу UV лъчи", en: "Does not rust or conduct electricity; with a UV additive" },
+      { bg: "Вградени щипки за кабели и пътека до 30 cm за обслужване", en: "Built-in cable clips and a service path of up to 30 cm" },
+      { bg: "100% рециклируем материал, произведено в Белгия", en: "100% recyclable material, made in Belgium" },
+      { bg: "10 години стандартна гаранция от производителя, проектен живот 25 години", en: "10-year standard manufacturer warranty, 25-year design life" },
     ],
     items: [],
   },

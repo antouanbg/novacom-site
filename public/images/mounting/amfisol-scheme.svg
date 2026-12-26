@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Arial, Helvetica, sans-serif">
+<rect width="1600" height="1000" fill="#eaf3fb"/>
+<rect y="700" width="1600" height="300" fill="#d5e3c0"/>
+<rect y="700" width="1600" height="5" fill="#8fae5a"/>
+<polygon points="242.0,685.0 392.0,685.0 392.0,617.5 242.0,617.5" fill="#b9bfc5" stroke="#8c949c" stroke-width="3"/>
+<line x1="242.0" y1="662.5" x2="392.0" y2="662.5" stroke="#8c949c" stroke-width="3"/>
+<line x1="242.0" y1="640.0" x2="392.0" y2="640.0" stroke="#8c949c" stroke-width="3"/>
+<polygon points="202.0,532.5 219.5,692.0 404.5,692.0 777.0,545.0 777.0,399.0" fill="none" stroke="#33404d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="404.5" y1="692.0" x2="404.5" y2="485.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="404.5" y1="485.0" x2="587.0" y2="615.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="587.0" y1="615.0" x2="587.0" y2="443.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="587.0" y1="443.0" x2="777.0" y2="545.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="212.0" y1="511.0" x2="764.5" y2="383.5" stroke="#0b2239" stroke-width="20"/>
+<line x1="212.0" y1="505.0" x2="764.5" y2="377.5" stroke="#1a6fe0" stroke-width="5"/>
+<polygon points="1357.0,685.0 1207.0,685.0 1207.0,617.5 1357.0,617.5" fill="#b9bfc5" stroke="#8c949c" stroke-width="3"/>
+<line x1="1357.0" y1="662.5" x2="1207.0" y2="662.5" stroke="#8c949c" stroke-width="3"/>
+<line x1="1357.0" y1="640.0" x2="1207.0" y2="640.0" stroke="#8c949c" stroke-width="3"/>
+<polygon points="1397.0,532.5 1379.5,692.0 1194.5,692.0 822.0,545.0 822.0,399.0" fill="none" stroke="#33404d" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1194.5" y1="692.0" x2="1194.5" y2="485.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="1194.5" y1="485.0" x2="1012.0" y2="615.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="1012.0" y1="615.0" x2="1012.0" y2="443.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="1012.0" y1="443.0" x2="822.0" y2="545.0" stroke="#33404d" stroke-width="10" stroke-linecap="round"/>
+<line x1="1387.0" y1="511.0" x2="834.5" y2="383.5" stroke="#0b2239" stroke-width="20"/>
+<line x1="1387.0" y1="505.0" x2="834.5" y2="377.5" stroke="#1a6fe0" stroke-width="5"/>
+<rect x="775" y="392" width="49" height="160" rx="6" fill="#33404d"/><rect x="794" y="380" width="11" height="186" rx="5" fill="#8c949c"/>
+<line x1="192" y1="790" x2="1407" y2="790" stroke="#0b2239" stroke-width="3"/>
+<line x1="183" y1="799" x2="201" y2="781" stroke="#0b2239" stroke-width="3"/>
+<line x1="1398" y1="799" x2="1416" y2="781" stroke="#0b2239" stroke-width="3"/>
+<line x1="192" y1="712" x2="192" y2="806" stroke="#0b2239" stroke-width="3"/>
+<line x1="1407" y1="712" x2="1407" y2="806" stroke="#0b2239" stroke-width="3"/>
+<text x="800" y="848" fill="#0b2239" font-size="38" font-weight="700" text-anchor="middle">2430 mm</text>
+<line x1="110" y1="700" x2="110" y2="367.5" stroke="#0b2239" stroke-width="3"/>
+<line x1="101" y1="709" x2="119" y2="691" stroke="#0b2239" stroke-width="3"/>
+<line x1="101" y1="376.5" x2="119" y2="358.5" stroke="#0b2239" stroke-width="3"/>
+<line x1="96" y1="367.5" x2="760" y2="367.5" stroke="#0b2239" stroke-width="3" stroke-dasharray="10 9"/>
+<text transform="translate(90 533.75) rotate(-90)" fill="#0b2239" font-size="38" font-weight="700" text-anchor="middle">665 mm</text>
+<text x="1180" y="395" fill="#0b2239" font-size="38" font-weight="700" text-anchor="middle">13°</text>
+<text x="800" y="215" fill="#0b2239" font-size="54" font-weight="700" text-anchor="middle">Amfisol</text>
+</svg>
